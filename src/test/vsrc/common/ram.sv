@@ -104,7 +104,7 @@ module RAMHelper2 import common::*;
 					saved_oreq <= oreq;
 					`ifdef LATENCY
 					if (`BENCHMARK) count_down <= 1000; else
-					count_down <= ($random() % `RANDOMIZE_DELAY) + 2;
+					count_down <= ({$random()} % `RANDOMIZE_DELAY) + 2;
 					state <= WAIT;
 					`else
 					state <= oreq.is_write ? WRITE : READ;
