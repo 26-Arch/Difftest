@@ -238,7 +238,7 @@ module RAMHelper2 import common::*;
 			oresp.last = count_down == 0;
 			unique case (addr)
 			64'h40600008: oresp.data = '0;
-			64'h38000000: oresp.data = {63'0, msip};
+			64'h38000000: oresp.data = {63'b0, msip};
 			64'h38004000: oresp.data = mtimecmp;
 			64'h3800bff8: oresp.data = mtime;
 			64'h20003000: oresp.data = ms_cnt;
