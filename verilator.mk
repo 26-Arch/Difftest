@@ -80,7 +80,7 @@ ifeq ($(USE_BIN),1)
 EMU_CXXFLAGS += -DUSE_BIN
 endif
 
-DELAY ?= 31
+DELAY ?= 3
 
 BENCHMARK ?= 0
 
