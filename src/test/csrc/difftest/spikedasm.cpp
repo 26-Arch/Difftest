@@ -20,7 +20,7 @@
 
 int test_spike()
 {
-  return system("echo \"DASM(deadbeef)\" | spike-dasm > /dev/null");
+  return system("command -v spike-dasm > /dev/null 2>&1");
 }
 
 void execute_cmd(const char *cmd, char *result)   

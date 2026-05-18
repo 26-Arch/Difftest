@@ -16,7 +16,10 @@
 
 #include "common.h"
 #include "macro.h"
+
+#ifndef DIFFTEST_NO_SDL
 #include <SDL2/SDL.h>
+#endif
 
 // Note that this is not the standard
 #define _KEYS(f) \

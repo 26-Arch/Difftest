@@ -29,6 +29,14 @@ const char *difftest_ref_so = NULL;
     }                                                         \
   } while (0);
 
+static void *open_ref_so(const char *path) {
+#ifdef __APPLE__
+  return dlopen(path, RTLD_LAZY | RTLD_LOCAL);
+#else
+  return dlmopen(LM_ID_NEWLM, path, RTLD_LAZY | RTLD_DEEPBIND);
+#endif
+}
+
 NemuProxy::NemuProxy(int coreid) {
   if (difftest_ref_so == NULL) {
     printf("--diff is not given, "
@@ -47,7 +55,7 @@ NemuProxy::NemuProxy(int coreid) {
 
   printf("Using %s for difftest\n", difftest_ref_so);
 
-  void *handle = dlmopen(LM_ID_NEWLM, difftest_ref_so, RTLD_LAZY | RTLD_DEEPBIND);
+  void *handle = open_ref_so(difftest_ref_so);
   if(!handle){
     printf("%s\n", dlerror());
     assert(0);

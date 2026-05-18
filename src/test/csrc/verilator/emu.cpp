@@ -169,7 +169,6 @@ Emulator::Emulator(int argc, const char *argv[]):
   init_device();
   if (args.enable_diff) {
     init_goldenmem();
-    init_nemuproxy();
   }
 
 #if VM_TRACE == 1

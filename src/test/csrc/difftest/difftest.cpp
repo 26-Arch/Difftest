@@ -82,7 +82,9 @@ Difftest::Difftest(int coreid) : id(coreid) {
 }
 
 void Difftest::update_nemuproxy(int coreid) {
-  proxy = new DIFF_PROXY(coreid);
+  if (proxy == NULL) {
+    proxy = new DIFF_PROXY(coreid);
+  }
 }
 
 int Difftest::step() {
@@ -96,15 +98,14 @@ int Difftest::step() {
     return 1;
   }
   do_first_instr_commit();
+  if (!has_commit) {
+    return 0;
+  }
   if (do_store_check()) {
     return 1;
   }
   if (NUM_CORES > 1 && do_golden_memory_update()) {
     return 1;
-  }
-
-  if (!has_commit) {
-    return 0;
   }
 
   num_commit = 0; // reset num_commit this cycle to 0
@@ -275,6 +276,7 @@ void Difftest::do_first_instr_commit() {
     has_commit = 1;
     nemu_this_pc = dut.csr.this_pc;
 
+    update_nemuproxy(id);
     proxy->memcpy(0x80000000, get_img_start(), get_img_size(), DIFFTEST_TO_REF);
     proxy->regcpy(dut_regs_ptr, DIFFTEST_TO_REF);
   }
@@ -439,9 +441,11 @@ void Difftest::clear_step() {
 void Difftest::display() {
   state->display(this->id);
 
-  printf("\n==============  REF Regs  ==============\n");
-  fflush(stdout);
-  proxy->isa_reg_display();
+  if (proxy != NULL) {
+    printf("\n==============  REF Regs  ==============\n");
+    fflush(stdout);
+    proxy->isa_reg_display();
+  }
   printf("priviledgeMode: %lu\n", dut.csr.priviledgeMode);
 }
 

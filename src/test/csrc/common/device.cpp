@@ -15,7 +15,10 @@
 ***************************************************************************************/
 
 #include <sys/time.h>
+
+#ifndef DIFFTEST_NO_SDL
 #include <SDL2/SDL.h>
+#endif
 
 #include "device.h"
 
@@ -37,6 +40,7 @@ void init_device(void) {
 }
 
 void poll_event() {
+#ifndef DIFFTEST_NO_SDL
   SDL_Event event;
   while (SDL_PollEvent(&event)) {
     switch (event.type) {
@@ -53,6 +57,7 @@ void poll_event() {
       default: break;
     }
   }
+#endif
 }
 
 uint32_t uptime(void) {

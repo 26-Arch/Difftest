@@ -20,9 +20,24 @@ EMU_TOP      = SimTop
 
 EMU_CSRC_DIR = $(abspath ./src/test/csrc)
 EMU_CXXFILES = $(shell find $(EMU_CSRC_DIR) -name "*.cpp") $(SIM_CXXFILES) $(DIFFTEST_CXXFILES)
-EMU_CXXFLAGS += -g -std=c++2a -static -Wall -I$(EMU_CSRC_DIR) -I$(SIM_CSRC_DIR) -I$(DIFFTEST_CSRC_DIR)
+UNAME_S := $(shell uname -s)
+SDL2_CONFIG ?= $(shell command -v sdl2-config 2>/dev/null)
+
+EMU_CXXFLAGS += -g -std=c++2a -Wall -I$(EMU_CSRC_DIR) -I$(SIM_CSRC_DIR) -I$(DIFFTEST_CSRC_DIR)
 EMU_CXXFLAGS += -DVERILATOR -Wno-maybe-uninitialized  -DNUM_CORES=$(NUM_CORES)
-EMU_LDFLAGS  += -lpthread -lSDL2 -ldl -lz
+EMU_LDFLAGS  += -lpthread -lz
+
+ifneq ($(UNAME_S),Darwin)
+EMU_CXXFLAGS += -static
+EMU_LDFLAGS  += -ldl
+endif
+
+ifneq ($(SDL2_CONFIG),)
+EMU_CXXFLAGS += $(shell $(SDL2_CONFIG) --cflags)
+EMU_LDFLAGS  += $(shell $(SDL2_CONFIG) --libs)
+else
+EMU_CXXFLAGS += -DDIFFTEST_NO_SDL
+endif
 
 EMU_VFILES    = $(SIM_VSRC)
 
